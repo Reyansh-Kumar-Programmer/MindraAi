@@ -2,6 +2,7 @@
   "expo": {
     "name": "mindra-ai",
     "slug": "mindraai",
+    "scheme": "mindraai",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -31,6 +32,11 @@
         "projectId": "a3182aae-249b-4bc8-a2d4-c52a48b710c3"
       }
     },
-    "owner": "rexnoah"
+    "owner": "rexnoah",
+    "plugins": [
+      [
+        "@react-native-google-signin/google-signin"
+      ]
+    ]
   }
 }

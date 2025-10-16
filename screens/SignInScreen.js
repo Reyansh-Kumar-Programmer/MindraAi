@@ -1,13 +1,56 @@
-import React from "react";
-import { View, Text, ImageBackground, TouchableOpacity, StyleSheet, Dimensions } from "react-native";
+import React, { useState } from "react";
+import {
+  View,
+  Text,
+  ImageBackground,
+  TouchableOpacity,
+  StyleSheet,
+  Dimensions,
+} from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation } from "@react-navigation/native";
+import {
+  GoogleSignin,
+  statusCodes,
+  isErrorWithCode,
+  isSuccessResponse,
+} from "@react-native-google-signin/google-signin";
 
 const { height } = Dimensions.get("window");
 
 export default function SignInScreen() {
   const navigation = useNavigation();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const handleGoogleSignIn = async () => {
+    try {
+      setIsSubmitting(true);
+      await GoogleSignin.hasPlayServices();
+      const response = await GoogleSignin.signIn();
+      if(isSuccessResponse(response)) {
+        navigation.navigate("Home");
+      } else {
+        console.log("GoogleSignIn failed")
+      }
+      setIsSubmitting(false);
+    } catch (error) {
+      if (isErrorWithCode(error)){
+        switch (error.code) {
+          case statusCodes.IN_PROGRESS:
+            console.log("Google Sign in in Progress");
+            break;
+          case statusCodes.PLAY_SERVICES_NOT_AVAILABLE:
+            console.log("Play services are not available");
+            break;
+          default:
+            console.log(error.code);
+        }
+      } else {
+        console.log("Error Happend!");
+      }
+      setIsSubmitting(false);
+    }
+  };
   return (
     <View style={styles.container}>
       {/* Top Image */}
@@ -24,21 +67,47 @@ export default function SignInScreen() {
 
       {/* Bottom content */}
       <View style={styles.content}>
-        <Ionicons name="bulb" size={100} color="white" style={{ marginBottom: 10 }} />
+        <Ionicons
+          name="bulb"
+          size={100}
+          color="white"
+          style={{ marginBottom: 10 }}
+        />
         <Text style={styles.title}>Mindra AI</Text>
 
-        <TouchableOpacity style={[styles.button, styles.googleButton]} onPress={() => navigation.navigate("Plan")}>
-          <Ionicons name="logo-google" size={20} color="#000" style={styles.icon} />
-          <Text style={[styles.buttonText, { color: "#000" }]}>Continue with Google</Text>
+        <TouchableOpacity
+          style={[styles.button, styles.googleButton]}
+          disabled={isSubmitting}
+          onPress={handleGoogleSignIn}
+        >
+          <Ionicons
+            name="logo-google"
+            size={20}
+            color="#000"
+            style={styles.icon}
+          />
+          <Text style={[styles.buttonText, { color: "#000" }]}>
+            Continue with Google
+          </Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.button}>
-          <Ionicons name="mail-outline" size={20} color="#fff" style={styles.icon} />
+          <Ionicons
+            name="mail-outline"
+            size={20}
+            color="#fff"
+            style={styles.icon}
+          />
           <Text style={styles.buttonText}>Continue with Email</Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.button}>
-          <Ionicons name="lock-closed-outline" size={20} color="#fff" style={styles.icon} />
+          <Ionicons
+            name="lock-closed-outline"
+            size={20}
+            color="#fff"
+            style={styles.icon}
+          />
           <Text style={styles.buttonText}>Continue with SSO</Text>
         </TouchableOpacity>
 

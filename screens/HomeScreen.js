@@ -34,9 +34,9 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.container}>
-      {/* ─── Background Image ───────────────────────── */}
+      {/* Background Image */}
       <ImageBackground
-        source={require("../assets/bg-lines.png")} // use the new geometric dark image
+        source={require("../assets/bg-lines.png")}
         style={styles.bgImage}
         resizeMode="cover"
       >
@@ -45,23 +45,26 @@ export default function HomeScreen() {
           style={styles.fadeOverlay}
         />
 
-        {/* ─── Top Navbar ───────────────────────────── */}
+        {/* Top Navbar */}
         <Animated.View
           style={[
             styles.topBar,
             { opacity: fadeAnim, transform: [{ translateY: slideUp }] },
           ]}
         >
-          <TouchableOpacity>
+          {/* 👇 Open Settings Screen when icon is pressed */}
+          <TouchableOpacity onPress={() => navigation.navigate("Settings")}>
             <Ionicons name="person-circle-outline" size={30} color="#fff" />
           </TouchableOpacity>
+
           <Text style={styles.appName}>MindraAi</Text>
+
           <TouchableOpacity>
             <Ionicons name="share-social-outline" size={24} color="#fff" />
           </TouchableOpacity>
         </Animated.View>
 
-        {/* ─── Center Text with faded corners ───────── */}
+        {/* Center Text */}
         <Animated.View
           style={[
             styles.centerContent,
@@ -69,13 +72,13 @@ export default function HomeScreen() {
           ]}
         >
           <View style={styles.fadedBackdrop}>
-              <Text style={styles.slogan}>
-                Where{"\n"}knowledge{"\n"}begins
-              </Text>
+            <Text style={styles.slogan}>
+              Where{"\n"}knowledge{"\n"}begins
+            </Text>
           </View>
         </Animated.View>
 
-        {/* ─── Bottom Input ─────────────────────────── */}
+        {/* Bottom Input */}
         <Animated.View
           style={[
             styles.inputContainer,
@@ -95,7 +98,7 @@ export default function HomeScreen() {
         </Animated.View>
       </ImageBackground>
 
-      {/* ─── Bottom Nav ───────────────────────────── */}
+      {/* Bottom Nav */}
       <View style={styles.bottomNav}>
         <TouchableOpacity style={styles.navButton}>
           <Ionicons name="search" size={24} color="#fff" />
@@ -130,8 +133,6 @@ const styles = StyleSheet.create({
   fadeOverlay: {
     ...StyleSheet.absoluteFillObject,
   },
-
-  // ─── Top Bar ───────────────────────────────
   topBar: {
     flexDirection: "row",
     alignItems: "center",
@@ -144,8 +145,6 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: "700",
   },
-
-  // ─── Center Text Area ─────────────────────
   centerContent: {
     flex: 1,
     justifyContent: "center",
@@ -155,14 +154,6 @@ const styles = StyleSheet.create({
     borderRadius: 30,
     overflow: "hidden",
   },
-  fadedCorners: {
-    paddingHorizontal: 25,
-    paddingVertical: 20,
-    borderRadius: 30,
-    shadowColor: "#000",
-    shadowOpacity: 0.3,
-    shadowRadius: 10,
-  },
   slogan: {
     color: "#dcdcdc",
     fontSize: 30,
@@ -170,8 +161,6 @@ const styles = StyleSheet.create({
     lineHeight: 34,
     fontFamily: "serif",
   },
-
-  // ─── Input Bar ────────────────────────────
   inputContainer: {
     flexDirection: "row",
     alignItems: "center",
@@ -188,8 +177,6 @@ const styles = StyleSheet.create({
     marginLeft: 10,
     fontSize: 16,
   },
-
-  // ─── Bottom Navbar ───────────────────────
   bottomNav: {
     flexDirection: "row",
     justifyContent: "space-around",
